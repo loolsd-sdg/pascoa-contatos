@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatos - Páscoa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        .contact-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon {
+            font-size: 14px;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20ba5a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e9ecef;
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .contact-card {
+                padding: 12px;
+            }
+
+            .contact-name {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐰 Contatos - Páscoa</h1>
+            <p>Pessoas interessadas em nossos produtos</p>
+        </div>
+
+        <div class="content">
+            <div class="contact-list" id="contactList">
+                <!-- Contatos serão carregados aqui -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Total de contatos: <span id="totalContacts">0</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos contatos
+        const contacts = [
+            {
+                nome: "Fernanda Duarte De Carvalho Silva",
+                email: "carvalhoduarte.f@gmail.com",
+                telefone: "+556192134992",
+                ddd: "61",
+                fone: "92134992"
+            },
+            {
+                nome: "Aline Rubinato",
+                email: "aline.luiz.rubinato@gmail.com",
+                telefone: "+5511975820255",
+                ddd: "11",
+                fone: "975820255"
+            }
+        ];
+
+        // Função para formatar telefone para WhatsApp
+        function formatPhoneForWhatsApp(phone) {
+            // Remove caracteres especiais
+            return phone.replace(/\D/g, '');
+        }
+
+        // Função para gerar link do WhatsApp
+        function getWhatsAppLink(phone) {
+            const formattedPhone = formatPhoneForWhatsApp(phone);
+            const message = encodeURIComponent("Olá! Vi que você se interessou pelos nossos produtos de Páscoa. Gostaria de saber mais informações?");
+            return `https://wa.me/${formattedPhone}?text=${message}`;
+        }
+
+        // Renderizar contatos
+        function renderContacts() {
+            const contactList = document.getElementById('contactList');
+            const totalContacts = document.getElementById('totalContacts');
+
+            if (contacts.length === 0) {
+                contactList.innerHTML = '<div class="empty-state"><p>Nenhum contato disponível</p></div>';
+                totalContacts.textContent = '0';
+                return;
+            }
+
+            contactList.innerHTML = contacts.map(contact => `
+                <div class="contact-card">
+                    <div class="contact-name">${contact.nome}</div>
+                    <div class="contact-info">
+                        <span>
+                            <span class="icon">📧</span>
+                            <a href="mailto:${contact.email}" style="color: #667eea; text-decoration: none;">
+                                ${contact.email}
+                            </a>
+                        </span>
+                        <span>
+                            <span class="icon">📱</span>
+                            ${contact.telefone}
+                        </span>
+                    </div>
+                    <a href="${getWhatsAppLink(contact.telefone)}" target="_blank" class="whatsapp-btn">
+                        💬 Enviar WhatsApp
+                    </a>
+                </div>
+            `).join('');
+
+            totalContacts.textContent = contacts.length;
+        }
+
+        // Renderizar ao carregar a página
+        document.addEventListener('DOMContentLoaded', renderContacts);
+    </script>
+</body>
+</html>
